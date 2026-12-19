@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Aplicação · Presente de Natal | Luiz Benevenuto</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--card:#141416;--line:#2a2a30;--y:#f5d90a;--w:#fff;--mut:#a1a1aa;--red:#ff4d5e;--green:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--w);font-family:Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-30% -30% auto auto;width:700px;height:700px;background:radial-gradient(circle,rgba(245,217,10,.12),transparent 65%);pointer-events:none}
+h1,h2,.btn,.opt b,.top{font-family:Montserrat,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;font-weight:800;font-size:13px;gap:10px}
+.top .v{background:rgba(245,217,10,.12);border:1px solid rgba(245,217,10,.35);color:var(--y);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.bar{height:5px;background:#1f1f23;margin:0 20px;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--y);border-radius:9px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:26px 20px 40px;position:relative}
+.step{width:100%;max-width:560px;display:none;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.q{color:var(--y);font-family:Montserrat;font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.12;font-weight:900;letter-spacing:-.5px;margin-bottom:10px}
+h2{font-size:clamp(22px,4.4vw,30px);line-height:1.18;font-weight:900;margin-bottom:8px}
+.help{color:var(--mut);font-size:15px;margin-bottom:22px}
+input,textarea{width:100%;background:var(--card);border:1.5px solid var(--line);color:var(--w);font:500 18px Inter;padding:17px 18px;border-radius:14px;outline:none;transition:border .2s, box-shadow .2s}
+input:focus{border-color:var(--y);box-shadow:0 0 0 4px rgba(245,217,10,.12)}
+input.err{border-color:var(--red)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;color:var(--mut);margin:0 0 6px 4px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;cursor:pointer;transition:border .15s, background .15s, transform .1s;text-align:left;color:var(--w);font:500 16px Inter;width:100%}
+.opt:hover{border-color:#4a4a52}
+.opt:active{transform:scale(.99)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid #4a4a52;display:grid;place-items:center;font:800 12px Montserrat;color:var(--mut)}
+.opt.sel{border-color:var(--y);background:rgba(245,217,10,.08)}
+.opt.sel .k{background:var(--y);border-color:var(--y);color:#111}
+.opt .e{font-size:20px}
+.nav{display:flex;gap:10px;margin-top:22px;align-items:center}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--y);color:#111;font-weight:900;font-size:16px;text-transform:uppercase;padding:18px 22px;border-radius:14px;border:0;cursor:pointer;box-shadow:0 10px 28px rgba(245,217,10,.22)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.back{background:transparent;border:1.5px solid var(--line);color:var(--mut);font:700 15px Montserrat;padding:17px 18px;border-radius:14px;cursor:pointer}
+.hint{color:#71717a;font-size:12.5px;margin-top:12px;text-align:center}
+.offer{background:linear-gradient(180deg,#1b1b10,#141416 50%);border:2px solid var(--y);border-radius:22px;padding:22px;margin:18px 0}
+.offer .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed #3a3a40;font-size:15px}
+.offer .row:last-child{border:0}
+.offer .row b{font-family:Montserrat;color:var(--y);white-space:nowrap}
+.offer .row s{color:#7a7a82;margin-right:6px;font-size:13px}
+.value{text-align:center;margin-top:6px;font-size:14px;color:#d4d4d8}
+.value b{color:var(--y)}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:15px;cursor:pointer;margin-top:10px;font-size:15px}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--y);margin-top:1px}
+.done{text-align:center}
+.done .big{font-size:64px;margin-bottom:8px}
+.wa{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;text-decoration:none;font:900 16px Montserrat;text-transform:uppercase;padding:18px 26px;border-radius:14px;margin-top:20px;box-shadow:0 10px 28px rgba(37,211,102,.3)}
+.err-msg{color:var(--red);font-size:14px;margin-top:10px;display:none}
+.spin{width:18px;height:18px;border:3px solid rgba(0,0,0,.25);border-top-color:#111;border-radius:50%;animation:sp 1s linear infinite;display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:480px){.opts.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="top"><span>🎁 Presente de Natal</span><span class="v" id="vagasTop">Restam 3 vagas</span></div>
+<div class="bar"><i id="bar"></i></div>
+
+<main>
+<form id="f" novalidate onsubmit="return false">
+
+  <!-- 0. intro -->
+  <section class="step on" data-step="intro">
+    <div class="q">Aplicação · 2 minutos</div>
+    <h1>Vamos ver se o seu negócio é um dos 3 que vão sair na frente em 2027 🚀</h1>
+    <p class="help">Responda com sinceridade. Assim a nossa equipe já chega no WhatsApp com um diagnóstico do seu caso.</p>
+    <div class="nav"><button type="button" class="btn" onclick="next()">Começar →</button></div>
+    <p class="hint">Suas respostas são confidenciais.</p>
+  </section>
+
+  <!-- 1. nome -->
+  <section class="step" data-step="nome" data-required="nome">
+    <div class="q">Pergunta 1</div>
+    <h2>Qual é o seu nome?</h2>
+    <p class="help">Como você prefere ser chamado(a).</p>
+    <input name="nome" autocomplete="name" placeholder="Seu nome" enterkeyhint="next">
+    <div class="nav"><button type="button" class="back" onclick="prev()">←</button><button type="button" class="btn" onclick="next()">Continuar</button></div>
+  </section>
+
+  <!-- 2. whatsapp -->
+  <section class="step" data-step="whats" data-required="whatsapp">
+    <div class="q">Pergunta 2</div>
+    <h2>Qual é o seu WhatsApp, <span class="nm"></span>?</h2>
+    <p class="help">É por aqui que a nossa equipe vai falar com você.</p>
+    <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 99999-9999" enterkeyhint="next">
+    <div class="nav"><button type="button" class="back" onclick="prev()">←</button><button type="button" class="btn" onclick="next()">Continuar</button></div>
+  </section>
+
+  <!-- 3. negócio -->
+  <section class="step" data-step="negocio" data-required="negocio,cidade">
+    <div class="q">Pergunta 3</div>
+    <h2>Conta pra gente sobre o seu negócio</h2>
+    <div class="field"><label>Nome do negócio</label><input name="negocio" placeholder="Ex.: Studio Bella"></div>
+    <div class="field"><label>Cidade / UF</label><input name="cidade" placeholder="Ex.: Balneário Camboriú / SC"></div>
+    <div class="field"><label>Instagram do negócio (opcional)</label><input name="instagram" placeholder="@seunegocio"></div>
+    <div class="nav"><button type="button" class="back" onclick="prev()">←</button><button type="button" class="btn" onclick="next()">Continuar</button></div>
+  </section>
+
+  <!-- 4. segmento -->
+  <section class="step" data-step="segmento" data-choice="segmento">
+    <div class="q">Pergunta 4</div>
+    <h2>Qual é o seu segmento?</h2>
+    <div class="opts" data-name="segmento">
+      <button type="button" class="opt" data-v="Salão de beleza"><span class="e">💇‍♀️</span>Salão de beleza</button>
+      <button type="button" class="opt" data-v="Estúdio de beleza (unhas, cílios, sobrancelha)"><span class="e">💅</span>Estúdio de beleza (unhas, cílios, sobrancelha)</button>
+      <button type="button" class="opt" data-v="Clínica de estética"><span class="e">✨</span>Clínica de estética</button>
+      <button type="button" class="opt" data-v="Clínica odontológica"><span class="e">🦷</span>Clínica odontológica</button>
+      <button type="button" class="opt" data-v="Clínica de saúde / consultório"><span class="e">🩺</span>Clínica de saúde / consultório</button>
+      <button type="button" class="opt" data-v="Outro"><span class="e">🏪</span>Outro</button>
+    </div>
+      <div class="nav"><button type="button" class="back" onclick="prev()">← Voltar</button></div>
+  </section>
+
+  <!-- 5. presença atual -->
+  <section class="step" data-step="presenca" data-choice="site,gmn">
+    <div class="q">Pergunta 5</div>
+    <h2>Como está a sua presença no Google hoje?</h2>
+    <p class="help" style="margin-bottom:10px">Você tem site?</p>
+    <div class="opts two" data-name="site" style="margin-bottom:18px">
+      <button type="button" class="opt" data-v="Não tenho"><span class="k">A</span>Não tenho</button>
+      <button type="button" class="opt" data-v="Tenho, mas está desatualizado"><span class="k">B</span>Tenho, mas desatualizado</button>
+      <button type="button" class="opt" data-v="Tenho e está bom"><span class="k">C</span>Tenho e está bom</button>
+      <button type="button" class="opt" data-v="Não sei dizer"><span class="k">D</span>Não sei dizer</button>
+    </div>
+    <p class="help" style="margin-bottom:10px">E o seu perfil no Google Meu Negócio (Maps)?</p>
+    <div class="opts two" data-name="gmn">
+      <button type="button" class="opt" data-v="Não tenho"><span class="k">A</span>Não tenho</button>
+      <button type="button" class="opt" data-v="Tenho, mas está parado"><span class="k">B</span>Tenho, mas está parado</button>
+      <button type="button" class="opt" data-v="Tenho e cuido dele"><span class="k">C</span>Tenho e cuido dele</button>
+      <button type="button" class="opt" data-v="Não sei"><span class="k">D</span>Não sei</button>
+    </div>
+    <div class="nav"><button type="button" class="back" onclick="prev()">←</button><button type="button" class="btn" onclick="next()">Continuar</button></div>
+  </section>
+
+  <!-- 6. anúncios -->
+  <section class="step" data-step="anuncios" data-choice="anuncios">
+    <div class="q">Pergunta 6</div>
+    <h2>Você já investe ou já investiu em anúncios?</h2>
+    <div class="opts" data-name="anuncios">
+      <button type="button" class="opt" data-v="Nunca investi"><span class="k">A</span>Nunca investi</button>
+      <button type="button" class="opt" data-v="Só impulsiono no Instagram"><span class="k">B</span>Só impulsiono posts no Instagram</button>
+      <button type="button" class="opt" data-v="Já fiz Google Ads"><span class="k">C</span>Já fiz Google Ads</button>
+      <button type="button" class="opt" data-v="Invisto hoje (Google e/ou Meta)"><span class="k">D</span>Invisto hoje (Google e/ou Meta)</button>
+    </div>
+      <div class="nav"><button type="button" class="back" onclick="prev()">← Voltar</button></div>
+  </section>
+
+  <!-- 7. faturamento -->
+  <section class="step" data-step="faturamento" data-choice="faturamento">
+    <div class="q">Pergunta 7</div>
+    <h2>Qual é o faturamento mensal aproximado do negócio?</h2>
+    <p class="help">Isso nos ajuda a montar uma estratégia realista para você.</p>
+    <div class="opts" data-name="faturamento">
+      <button type="button" class="opt" data-v="Até R$ 10 mil"><span class="k">A</span>Até R$ 10 mil</button>
+      <button type="button" class="opt" data-v="R$ 10 a 30 mil"><span class="k">B</span>R$ 10 a 30 mil</button>
+      <button type="button" class="opt" data-v="R$ 30 a 60 mil"><span class="k">C</span>R$ 30 a 60 mil</button>
+      <button type="button" class="opt" data-v="R$ 60 a 100 mil"><span class="k">D</span>R$ 60 a 100 mil</button>
+      <button type="button" class="opt" data-v="Acima de R$ 100 mil"><span class="k">E</span>Acima de R$ 100 mil</button>
+    </div>
+      <div class="nav"><button type="button" class="back" onclick="prev()">← Voltar</button></div>
+  </section>
+
+  <!-- 8. verba -->
+  <section class="step" data-step="verba" data-choice="verba">
+    <div class="q">Pergunta 8</div>
+    <h2>Quanto você poderia investir por mês em anúncios no Google?</h2>
+    <p class="help">É a verba paga direto ao Google, separada do valor da agência.<br><span style="font-size:13.5px;color:#f5d90a">💡 Para começar, de R$ 100 a R$ 300 por mês já é suficiente.</span></p>
+    <div class="opts" data-name="verba">
+      <button type="button" class="opt" data-v="R$ 100 a 300"><span class="k">A</span>R$ 100 a 300 <small style="color:#a1a1aa;margin-left:auto;font-size:12px">ideal para começar</small></button>
+      <button type="button" class="opt" data-v="R$ 300 a 1.000"><span class="k">B</span>R$ 300 a 1.000</button>
+      <button type="button" class="opt" data-v="R$ 1.000 a 3.000"><span class="k">C</span>R$ 1.000 a 3.000</button>
+      <button type="button" class="opt" data-v="Acima de R$ 3.000"><span class="k">D</span>Acima de R$ 3.000</button>
+      <button type="button" class="opt" data-v="Ainda não sei"><span class="k">E</span>Ainda não sei, quero orientação</button>
+    </div>
+    <div class="nav"><button type="button" class="back" onclick="prev()">← Voltar</button></div>
+  </section>
+
+  <!-- 9. objetivo -->
+  <section class="step" data-step="objetivo" data-choice="objetivo">
+    <div class="q">Pergunta 9</div>
+    <h2>Qual é o seu principal objetivo para 2027?</h2>
+    <div class="opts" data-name="objetivo">
+      <button type="button" class="opt" data-v="Encher a agenda"><span class="e">📅</span>Encher a agenda</button>
+      <button type="button" class="opt" data-v="Atrair clientes de ticket mais alto"><span class="e">💎</span>Atrair clientes de ticket mais alto</button>
+      <button type="button" class="opt" data-v="Depender menos de indicação"><span class="e">🧲</span>Depender menos de indicação</button>
+      <button type="button" class="opt" data-v="Abrir nova unidade / expandir"><span class="e">🏢</span>Abrir nova unidade / expandir</button>
+    </div>
+      <div class="nav"><button type="button" class="back" onclick="prev()">← Voltar</button></div>
+  </section>
+
+  <!-- 10. timing + decisor -->
+  <section class="step" data-step="timing" data-choice="inicio,decisor">
+    <div class="q">Pergunta 10</div>
+    <h2>Se fizer sentido, quando você quer começar?</h2>
+    <div class="opts" data-name="inicio" style="margin-bottom:18px">
+      <button type="button" class="opt" data-v="Agora, para já começar janeiro rodando"><span class="k">A</span>Agora, para começar janeiro já rodando</button>
+      <button type="button" class="opt" data-v="Em janeiro/fevereiro"><span class="k">B</span>Em janeiro/fevereiro</button>
+      <button type="button" class="opt" data-v="Só estou pesquisando"><span class="k">C</span>Só estou pesquisando</button>
+    </div>
+    <p class="help" style="margin-bottom:10px">Quem decide sobre esse investimento?</p>
+    <div class="opts two" data-name="decisor">
+      <button type="button" class="opt" data-v="Eu decido"><span class="k">A</span>Eu decido</button>
+      <button type="button" class="opt" data-v="Decido com sócio(a)"><span class="k">B</span>Decido com sócio(a)</button>
+    </div>
+    <div class="nav"><button type="button" class="back" onclick="prev()">←</button><button type="button" class="btn" onclick="next()">Continuar</button></div>
+  </section>
+
+  <!-- 11. IA (upsell) -->
+  <section class="step" data-step="ia" data-choice="ia">
+    <div class="q">Pergunta 11 · Bônus</div>
+    <h2>Teria interesse em um atendente com IA no seu WhatsApp?</h2>
+    <p class="help">Ele responde, tira dúvidas e ajuda a agendar 24h por dia, inclusive de madrugada e no fim de semana. É um serviço opcional, à parte.</p>
+    <div class="opts" data-name="ia">
+      <button type="button" class="opt" data-v="Sim, quero saber mais"><span class="e">🤖</span>Sim, quero saber mais</button>
+      <button type="button" class="opt" data-v="Talvez no futuro"><span class="e">🤔</span>Talvez no futuro</button>
+      <button type="button" class="opt" data-v="Não tenho interesse"><span class="e">🙅</span>Não tenho interesse agora</button>
+    </div>
+      <div class="nav"><button type="button" class="back" onclick="prev()">← Voltar</button></div>
+  </section>
+
+  <!-- 12. oferta + ciência -->
+  <section class="step" data-step="oferta" data-choice="ciente">
+    <div class="q">Última etapa</div>
+    <h2>Este é o seu presente de Natal 🎁</h2>
+    <div class="offer">
+      <div class="row"><span>Gestão completa (Google Ads + Meu Negócio + SEO)</span><b><s class="po">R$ 1.997</s><span class="pn">R$ 997</span>/mês</b></div>
+      <div class="row"><span>Site profissional otimizado</span><b class="ps">R$ 397</b></div>
+      <div class="row"><span>Valor travado para as 3 vagas de Natal</span><b>✔</b></div>
+      <div class="row" style="font-size:13px;color:#a1a1aa"><span>Verba de anúncios (paga direto ao Google)</span><span>a partir de R$ 100/mês</span></div>
+    </div>
+    <p class="value">Em 2027 o valor mensal dobra. Garantindo agora, você <b>economiza R$ 1.000 por mês</b>.</p>
+    <p class="help" style="margin:18px 0 10px">Para seguir, confirme:</p>
+    <div class="opts" data-name="ciente">
+      <button type="button" class="opt" data-v="Sim, estou ciente e quero garantir minha vaga"><span class="k">✓</span>Estou ciente do investimento e quero garantir minha vaga</button>
+      <button type="button" class="opt" data-v="Quero entender melhor antes"><span class="k">?</span>Quero entender melhor antes de decidir</button>
+    </div>
+    <div class="nav"><button type="button" class="back" onclick="prev()">←</button><button type="button" class="btn" id="send" onclick="submitForm()"><span class="spin" id="spin"></span><span id="sendTxt">Enviar aplicação 🎁</span></button></div>
+    <p class="err-msg" id="err">Não conseguimos enviar agora. Tente de novo ou fale direto no WhatsApp.</p>
+  </section>
+
+  <!-- 13. done -->
+  <section class="step done" data-step="done">
+    <div class="big">🎉</div>
+    <h1>Aplicação recebida, <span class="nm"></span>!</h1>
+    <p class="help">Nossa equipe vai analisar suas respostas e chamar você no WhatsApp. As vagas são preenchidas por ordem de contato.</p>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener">💬 Quero agilizar no WhatsApp</a>
+    <p class="hint">Quem chama primeiro garante a vaga primeiro.</p>
+  </section>
+
+</form>
+</main>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO — altere só aqui
+   ========================================================= */
+const CONFIG = {
+  // URL do Google Apps Script (veja o guia). Ex.: https://script.google.com/macros/s/AKfy.../exec
+  scriptUrl: "https://script.google.com/macros/s/AKfycbzV0BjKuA8IxKPWtvn2bAbDTbfrqu800IfFDDE-EBPkXhYQZVSMBf-6FXPU3Qxbz8LB/exec",
+  whatsapp: "5547988409519",           // seu número com DDI + DDD, só números
+  vagasRestantes: 3,
+  precoAntigo: "R$ 1.997", precoNovo: "R$ 997", precoSite: "R$ 397"
+};
+
+const data = {};
+const steps = [...document.querySelectorAll(".step")];
+let cur = 0;
+
+document.getElementById("vagasTop").textContent = CONFIG.vagasRestantes>0 ? `Restam ${CONFIG.vagasRestantes} ${CONFIG.vagasRestantes>1?"vagas":"vaga"}` : "Lista de espera";
+document.querySelector(".po").textContent = CONFIG.precoAntigo;
+document.querySelector(".pn").textContent = CONFIG.precoNovo;
+document.querySelector(".ps").textContent = CONFIG.precoSite;
+
+// UTM / origem
+const qs = new URLSearchParams(location.search);
+data.origem = qs.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direto");
+data.campanha = qs.get("utm_campaign") || "";
+
+function progress(){ document.getElementById("bar").style.width = (cur/(steps.length-1)*100)+"%"; }
+function show(i){
+  steps[cur].classList.remove("on"); cur=i; steps[cur].classList.add("on"); progress();
+  const inp = steps[cur].querySelector("input"); if(inp && window.innerWidth>700) setTimeout(()=>inp.focus(),250);
+  document.querySelectorAll(".nm").forEach(e=>e.textContent=(data.nome||"").split(" ")[0]);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function validate(){
+  const s = steps[cur]; let ok=true;
+  (s.dataset.required||"").split(",").filter(Boolean).forEach(n=>{
+    const el=s.querySelector(`[name="${n}"]`); const v=el.value.trim();
+    let good = v.length>=2;
+    if(n==="whatsapp") good = v.replace(/\D/g,"").length>=10;
+    el.classList.toggle("err",!good); if(good) data[n]=v; else ok=false;
+  });
+  (s.dataset.choice||"").split(",").filter(Boolean).forEach(n=>{ if(!data[n]) ok=false; });
+  s.querySelectorAll("input:not([data-skip])").forEach(el=>{ if(el.name && el.value.trim()) data[el.name]=el.value.trim(); });
+  return ok;
+}
+function next(){ if(!validate()){ steps[cur].animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:280}); return;} show(Math.min(cur+1,steps.length-1)); }
+function prev(){ show(Math.max(cur-1,0)); }
+
+// option buttons
+document.querySelectorAll(".opts").forEach(group=>{
+  const name = group.dataset.name;
+  group.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    group.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));
+    b.classList.add("sel"); data[name]=b.dataset.v;
+    const s=steps[cur]; const need=(s.dataset.choice||"").split(",").filter(Boolean);
+    const hasBtn = s.querySelector(".nav .btn");
+    // single-question steps advance automatically
+    if(!hasBtn && need.every(n=>data[n])) setTimeout(next,260);
+  }));
+});
+
+// enter key
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const s=steps[cur]; if(s.dataset.step==="oferta") return; e.preventDefault(); next(); } });
+
+// phone mask
+const ph=document.querySelector('[name="whatsapp"]');
+ph.addEventListener("input",()=>{
+  let v=ph.value.replace(/\D/g,"").slice(0,11);
+  if(v.length>6) ph.value=`(${v.slice(0,2)}) ${v.slice(2,v.length-4)}-${v.slice(-4)}`;
+  else if(v.length>2) ph.value=`(${v.slice(0,2)}) ${v.slice(2)}`;
+  else ph.value=v;
+});
+
+async function submitForm(){
+  if(!validate()) return next();
+  const btn=document.getElementById("send"); btn.disabled=true;
+  document.getElementById("spin").style.display="inline-block"; document.getElementById("sendTxt").textContent="Enviando…";
+  document.getElementById("err").style.display="none";
+  data.enviadoEm = new Date().toISOString();
+  data.dispositivo = /Mobi/i.test(navigator.userAgent)?"celular":"computador";
+  try{
+    const r = await fetch(CONFIG.scriptUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"lead",lead:data})});
+    const j = await r.json(); if(!j.ok) throw new Error(j.error||"falha");
+    finish();
+  }catch(e){
+    console.error(e);
+    btn.disabled=false; document.getElementById("spin").style.display="none"; document.getElementById("sendTxt").textContent="Tentar de novo";
+    document.getElementById("err").style.display="block";
+    setWa(); document.getElementById("err").innerHTML='Não conseguimos enviar agora. <a style="color:#fff" href="'+document.getElementById("wa").href+'" target="_blank">Clique aqui e fale direto no WhatsApp</a>.';
+  }
+}
+function setWa(){
+  const msg = `Oi! Sou ${data.nome||""}, do(a) ${data.negocio||"meu negócio"} (${data.cidade||""}). Acabei de preencher a aplicação do Presente de Natal e quero garantir minha vaga 🎁`;
+  document.getElementById("wa").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+}
+function finish(){ setWa(); show(steps.length-1); document.getElementById("bar").style.width="100%"; }
+progress();
+</script>
+</body>
+</html>

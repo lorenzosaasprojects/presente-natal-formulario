@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel · Leads</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--card:#141416;--card2:#1a1a1e;--line:#26262b;--y:#f5d90a;--w:#fff;--mut:#a1a1aa;--red:#ff4d5e;--green:#25d366;--orange:#ff9f43;--blue:#5aa9ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--w);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,.btn,.kpi b,.tag{font-family:Montserrat,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:22px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lbox{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.lbox h1{font-size:24px;margin-bottom:6px}.lbox p{color:var(--mut);font-size:14px;margin-bottom:18px}
+input,select,textarea{width:100%;background:#0f0f11;border:1.5px solid var(--line);color:var(--w);font:500 15px Inter;padding:13px 14px;border-radius:12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--y)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--y);color:#111;font-weight:900;font-size:14px;text-transform:uppercase;padding:13px 18px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--w)}
+.btn.wa{background:var(--green);color:#fff}
+.lbox .btn{width:100%;margin-top:12px}
+.err{color:var(--red);font-size:14px;margin-top:10px;min-height:18px}
+/* header */
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+header h1{font-size:22px}header h1 span{color:var(--y)}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi b{font-size:30px;display:block;line-height:1.1}
+.kpi span{color:var(--mut);font-size:13px}
+.kpi.q b{color:var(--red)}.kpi.m b{color:var(--orange)}.kpi.f b{color:var(--blue)}.kpi.c b{color:var(--green)}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.list{display:grid;gap:12px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:1fr auto;gap:14px}
+.lead.new{border-color:rgba(245,217,10,.55);box-shadow:0 0 0 3px rgba(245,217,10,.07)}
+.lt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.lt h2{font-size:18px}
+.tag{font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.t-Quente{background:rgba(255,77,94,.15);color:var(--red)}.t-Morno{background:rgba(255,159,67,.15);color:var(--orange)}.t-Frio{background:rgba(90,169,255,.15);color:var(--blue)}
+.sc{background:#222227;color:var(--w)}
+.meta{color:var(--mut);font-size:13.5px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 14px;font-size:13.5px}
+.grid div span{display:block;color:#71717a;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+.side{display:flex;flex-direction:column;gap:8px;min-width:210px}
+.side textarea{min-height:64px;resize:vertical;font-size:13.5px}
+.empty{text-align:center;color:var(--mut);padding:60px 20px;border:1px dashed var(--line);border-radius:18px}
+.saved{color:var(--green);font-size:12px;height:14px}
+.upd{color:var(--mut);font-size:12.5px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.lead{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.side{min-width:0}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="lbox">
+    <h1>🔒 Painel de leads</h1>
+    <p>Presente de Natal · acesso restrito</p>
+    <input id="user" placeholder="Login" autocomplete="username" style="margin-bottom:10px">
+    <input id="key" type="password" placeholder="Senha" autocomplete="current-password">
+    <button class="btn" onclick="login()">Entrar</button>
+    <div class="err" id="lerr"></div>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+  <div class="wrap">
+    <header>
+      <h1>🎁 Leads <span>Presente de Natal</span></h1>
+      <div class="hbtns">
+        <span class="upd" id="upd"></span>
+        <button class="btn ghost" onclick="load()">↻ Atualizar</button>
+        <button class="btn ghost" onclick="csv()">⬇ Exportar CSV</button>
+        <button class="btn ghost" onclick="logout()">Sair</button>
+      </div>
+    </header>
+    <div class="kpis">
+      <div class="kpi"><b id="k-total">0</b><span>aplicações</span></div>
+      <div class="kpi q"><b id="k-q">0</b><span>quentes</span></div>
+      <div class="kpi m"><b id="k-m">0</b><span>mornos</span></div>
+      <div class="kpi f"><b id="k-f">0</b><span>frios</span></div>
+      <div class="kpi c"><b id="k-c">0</b><span>fechados</span></div>
+    </div>
+    <div class="filters">
+      <input id="fq" placeholder="Buscar nome, negócio, cidade…" oninput="render()">
+      <select id="ft" onchange="render()"><option value="">Todas temperaturas</option><option>Quente</option><option>Morno</option><option>Frio</option></select>
+      <select id="fs" onchange="render()"><option value="">Todos status</option><option>Novo</option><option>Contatado</option><option>Diagnóstico agendado</option><option>Proposta enviada</option><option>Fechado</option><option>Perdido</option></select>
+      <select id="fo" onchange="render()"><option value="score">Ordenar: pontuação</option><option value="date">Ordenar: mais recentes</option></select>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+
+<script>
+/* ========== CONFIGURAÇÃO ========== */
+const CONFIG = {
+  scriptUrl: "https://script.google.com/macros/s/AKfycbzV0BjKuA8IxKPWtvn2bAbDTbfrqu800IfFDDE-EBPkXhYQZVSMBf-6FXPU3Qxbz8LB/exec"   // a mesma usada no aplicar.html
+};
+const STATUS = ["Novo","Contatado","Diagnóstico agendado","Proposta enviada","Fechado","Perdido"];
+let KEY = sessionStorage.getItem("lbk") || "";
+let USER = sessionStorage.getItem("lbu") || "";
+let LEADS = [];
+
+async function login(){
+  USER = document.getElementById("user").value.trim(); KEY = document.getElementById("key").value.trim();
+  document.getElementById("lerr").textContent = "Verificando…";
+  const ok = await load(true);
+  if(ok){ sessionStorage.setItem("lbk",KEY); sessionStorage.setItem("lbu",USER); }
+}
+document.getElementById("key").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+function logout(){ sessionStorage.removeItem("lbk"); sessionStorage.removeItem("lbu"); location.reload(); }
+
+async function load(fromLogin){
+  try{
+    const r = await fetch(CONFIG.scriptUrl + "?user=" + encodeURIComponent(USER) + "&key=" + encodeURIComponent(KEY) + "&t=" + Date.now());
+    const j = await r.json();
+    if(!j.ok){ if(fromLogin!==false) document.getElementById("lerr").textContent = "Login ou senha incorretos."; showLogin(); return false; }
+    LEADS = j.leads || [];
+    document.getElementById("login").style.display="none";
+    document.getElementById("app").style.display="block";
+    document.getElementById("upd").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    render(); return true;
+  }catch(e){
+    console.error(e); document.getElementById("lerr").textContent = "Não foi possível conectar. Confira a URL do Apps Script.";
+    return false;
+  }
+}
+function showLogin(){ document.getElementById("login").style.display="grid"; document.getElementById("app").style.display="none"; }
+
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtDate(iso){ const d=new Date(iso); return isNaN(d)?"":d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}); }
+function waLink(l){
+  let n = String(l.whatsapp||"").replace(/\D/g,""); if(n.length<=11) n = "55"+n;
+  const first = String(l.nome||"").split(" ")[0];
+  const msg = `Oi, ${first}! Tudo bem? Aqui é da equipe do Luiz Benevenuto 😊 Recebemos sua aplicação do Presente de Natal para o(a) ${l.negocio||"seu negócio"}. Já dei uma olhada no seu caso e queria te mostrar como colocar vocês na frente no Google em ${l.cidade||"sua cidade"}. Você tem 10 minutinhos hoje para uma ligação rápida?`;
+  return `https://wa.me/${n}?text=${encodeURIComponent(msg)}`;
+}
+
+function render(){
+  const q=document.getElementById("fq").value.toLowerCase(), ft=document.getElementById("ft").value, fs=document.getElementById("fs").value, fo=document.getElementById("fo").value;
+  const k = t => LEADS.filter(l=>l.temperatura===t).length;
+  document.getElementById("k-total").textContent=LEADS.length;
+  document.getElementById("k-q").textContent=k("Quente"); document.getElementById("k-m").textContent=k("Morno"); document.getElementById("k-f").textContent=k("Frio");
+  document.getElementById("k-c").textContent=LEADS.filter(l=>l.status==="Fechado").length;
+  let L = LEADS.filter(l=>(!ft||l.temperatura===ft)&&(!fs||l.status===fs)&&(!q||[l.nome,l.negocio,l.cidade,l.instagram,l.segmento].join(" ").toLowerCase().includes(q)));
+  L.sort((a,b)=> fo==="date" ? new Date(b.data)-new Date(a.data) : (b.pontuacao-a.pontuacao)||(new Date(b.data)-new Date(a.data)));
+  const el=document.getElementById("list");
+  if(!L.length){ el.innerHTML='<div class="empty">Nenhum lead por aqui ainda. Assim que alguém preencher a aplicação, aparece aqui (e chega no seu e-mail).</div>'; return; }
+  el.innerHTML = L.map(l=>`
+    <div class="lead ${l.status==="Novo"?"new":""}">
+      <div>
+        <div class="lt"><h2>${esc(l.nome)}</h2><span class="tag t-${esc(l.temperatura)}">${esc(l.temperatura)}</span><span class="tag sc">${esc(l.pontuacao)} pts</span></div>
+        <div class="meta">${esc(l.negocio)} · ${esc(l.cidade)} · ${esc(l.segmento)} · ${fmtDate(l.data)} ${l.instagram?`· <a style="color:#f5d90a" target="_blank" href="https://instagram.com/${esc(String(l.instagram).replace("@",""))}">${esc(l.instagram)}</a>`:""}</div>
+        <div class="grid">
+          <div><span>WhatsApp</span>${esc(l.whatsapp)}</div>
+          <div><span>Faturamento</span>${esc(l.faturamento)}</div>
+          <div><span>Verba Google</span>${esc(l.verba)}</div>
+          <div><span>Início</span>${esc(l.inicio)}</div>
+          <div><span>Site</span>${esc(l.site)}</div>
+          <div><span>Meu Negócio</span>${esc(l.gmn)}</div>
+          <div><span>Anúncios</span>${esc(l.anuncios)}</div>
+          <div><span>Decisor</span>${esc(l.decisor)}</div>
+          <div><span>Objetivo</span>${esc(l.objetivo)}</div>
+          <div><span>Investimento</span>${esc(l.ciente)}</div>
+          <div><span>IA no WhatsApp</span>${esc(l.ia)}${String(l.ia).startsWith("Sim")?" 💰":""}</div>
+          <div><span>Origem</span>${esc(l.origem)} ${esc(l.campanha)}</div>
+        </div>
+      </div>
+      <div class="side">
+        <a class="btn wa" href="${waLink(l)}" target="_blank" rel="noopener" onclick="autoContact('${esc(l.id)}')">💬 Chamar no WhatsApp</a>
+        <select onchange="upd('${esc(l.id)}',{status:this.value})">${STATUS.map(s=>`<option ${s===l.status?"selected":""}>${s}</option>`).join("")}</select>
+        <textarea placeholder="Observações…" onblur="upd('${esc(l.id)}',{observacoes:this.value})">${esc(l.observacoes)}</textarea>
+        <div class="saved" id="sv-${esc(l.id)}"></div>
+      </div>
+    </div>`).join("");
+}
+
+async function upd(id, fields){
+  const l = LEADS.find(x=>String(x.id)===String(id)); if(!l) return;
+  if(fields.observacoes!==undefined && fields.observacoes===String(l.observacoes||"")) return;
+  Object.assign(l, fields);
+  const sv=document.getElementById("sv-"+id); if(sv) sv.textContent="Salvando…";
+  try{
+    const r = await fetch(CONFIG.scriptUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"update",user:USER,key:KEY,id,...fields})});
+    const j = await r.json(); if(sv) sv.textContent = j.ok ? "✓ Salvo" : "Erro ao salvar";
+  }catch(e){ if(sv) sv.textContent="Erro ao salvar"; }
+  if(fields.status) render();
+}
+function autoContact(id){ const l=LEADS.find(x=>String(x.id)===String(id)); if(l && l.status==="Novo") upd(id,{status:"Contatado"}); }
+
+function csv(){
+  if(!LEADS.length) return;
+  const cols = Object.keys(LEADS[0]);
+  const rows = [cols.join(";")].concat(LEADS.map(l=>cols.map(c=>'"'+String(l[c]??"").replace(/"/g,'""')+'"').join(";")));
+  const blob = new Blob(["\ufeff"+rows.join("\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="leads-presente-natal.csv"; a.click();
+}
+
+if(KEY) load(false);
+setInterval(()=>{ if(document.getElementById("app").style.display==="block") load(false); }, 60000);
+</script>
+</body>
+</html>
